@@ -1,0 +1,6 @@
+{
+  "name": "Moderner Abfallkalender",
+  "filename": "modern-waste-card.js",
+  "render_readme": true,
+  "homeassistant": "2024.1.0"
+}
