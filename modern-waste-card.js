@@ -2,7 +2,7 @@ const DEFAULT_CATEGORIES = [
   {
     key: 'gelber_sack',
     name: 'Gelber Sack',
-    keywords: ['gelber sack'],
+    keywords: ['gelber sack', 'gelbe tonne'],
     color: '#eab308',
     lidColor: '#ca8a04',
     type: 'bag'
@@ -90,13 +90,20 @@ class ModernWasteCard extends HTMLElement {
           kw = override.keywords.map(s => String(s).trim().toLowerCase()).filter(Boolean);
         }
 
+        const resolvedType = override.type || def.type;
+        // Wenn kein eigener Name gesetzt ist, aber für gelber_sack 'bin' gewählt wurde -> 'Gelbe Tonne'
+        let resolvedName = override.name || def.name;
+        if (!override.name && def.key === 'gelber_sack' && resolvedType === 'bin') {
+          resolvedName = 'Gelbe Tonne';
+        }
+
         return {
           ...def,
-          name: override.name || def.name,
+          name: resolvedName,
           keywords: kw.length > 0 ? kw : def.keywords,
           color: override.color || def.color,
           lidColor: override.lid_color || override.color || def.lidColor,
-          type: override.type || def.type
+          type: resolvedType
         };
       });
     }
@@ -206,7 +213,6 @@ class ModernWasteCard extends HTMLElement {
       this.render();
     } catch (err) {
       console.error('Fehler beim Laden des Abfallkalenders:', err);
-      // Im Vorschau-Modus statt Fehlermeldung Demo-Karten zeigen
       if (this.closest('hui-card-preview')) {
         this._events = [];
         this.render();
@@ -588,7 +594,7 @@ class ModernWasteCard extends HTMLElement {
 }
 
 // =========================================================================
-// VISUELLER KONFIGURATIONS-EDITOR INKL. KEYWORD-ANPASSUNG
+// VISUELLER KONFIGURATIONS-EDITOR INKL. SACK/TONNE-WAHL & KEYWORD-ANPASSUNG
 // =========================================================================
 class ModernWasteCardEditor extends HTMLElement {
   constructor() {
@@ -730,15 +736,25 @@ class ModernWasteCardEditor extends HTMLElement {
         .cat-header {
           display: flex;
           align-items: center;
-          gap: 8px;
+          justify-content: space-between;
           font-weight: 700;
           font-size: 13px;
+        }
+        .cat-title-left {
+          display: flex;
+          align-items: center;
+          gap: 8px;
         }
         .dot {
           width: 10px;
           height: 10px;
           border-radius: 50%;
           display: inline-block;
+        }
+        .type-select {
+          width: auto;
+          padding: 4px 8px;
+          font-size: 12px;
         }
         .row-2col {
           display: grid;
@@ -767,23 +783,34 @@ class ModernWasteCardEditor extends HTMLElement {
           </div>
         </div>
 
-        <div class="section-title">Optionale Suchbegriffe & Namen anpassen</div>
-        <div class="hint">Leer lassen für Standardwerte. Mehrere Suchbegriffe mit Komma trennen (Groß-/Kleinschreibung egal).</div>
+        <div class="section-title">Optionale Suchbegriffe, Darstellung & Namen anpassen</div>
+        <div class="hint">Leer lassen für Standardwerte. Mehrere Suchbegriffe mit Komma trennen.</div>
 
         ${DEFAULT_CATEGORIES.map(def => {
           const override = customCats[def.key] || {};
           const kwVal = Array.isArray(override.keywords) ? override.keywords.join(', ') : (override.keywords || '');
+          const currentType = override.type || def.type;
+          const defaultPlaceholderName = (def.key === 'gelber_sack' && currentType === 'bin') ? 'Gelbe Tonne' : def.name;
+
           return `
             <div class="cat-box">
               <div class="cat-header">
-                <span class="dot" style="background: ${def.color};"></span>
-                <span>${def.name}</span>
+                <div class="cat-title-left">
+                  <span class="dot" style="background: ${def.color};"></span>
+                  <span>${def.key === 'gelber_sack' ? 'Gelber Sack / Gelbe Tonne' : def.name}</span>
+                </div>
+                ${def.key === 'gelber_sack' ? `
+                  <select class="type-select" data-cat="${def.key}" data-field="type">
+                    <option value="bag" ${currentType === 'bag' ? 'selected' : ''}>🛍️ Gelber Sack</option>
+                    <option value="bin" ${currentType === 'bin' ? 'selected' : ''}>🗑️ Gelbe Tonne</option>
+                  </select>
+                ` : ''}
               </div>
               <div class="row-2col">
                 <input type="text" 
                        data-cat="${def.key}" 
                        data-field="name" 
-                       placeholder="Name (${def.name})" 
+                       placeholder="Name (${defaultPlaceholderName})" 
                        value="${override.name || ''}" />
                 <input type="text" 
                        data-cat="${def.key}" 
@@ -810,11 +837,15 @@ class ModernWasteCardEditor extends HTMLElement {
       this._valueChanged('days_ahead', Number(e.target.value));
     });
 
-    this.shadowRoot.querySelectorAll('input[data-cat]').forEach(inp => {
-      inp.addEventListener('change', (e) => {
+    this.shadowRoot.querySelectorAll('[data-cat]').forEach(el => {
+      el.addEventListener('change', (e) => {
         const catKey = e.target.getAttribute('data-cat');
         const field = e.target.getAttribute('data-field');
         this._categoryChanged(catKey, field, e.target.value);
+        // Editor neu zeichnen, falls Typ geändert wurde (damit der Platzhalter-Name mitwechselt)
+        if (field === 'type') {
+          this._render();
+        }
       });
     });
   }
@@ -831,6 +862,6 @@ window.customCards = window.customCards || [];
 window.customCards.push({
   type: 'modern-waste-card',
   name: 'Moderner Abfallkalender',
-  description: 'Animierter Abfallkalender mit anpassbaren Suchbegriffen, Abhak-Funktion und UI-Editor.',
+  description: 'Animierter Abfallkalender mit anpassbaren Suchbegriffen, Sack/Tonne-Wahl, Abhak-Funktion und UI-Editor.',
   preview: true
 });
