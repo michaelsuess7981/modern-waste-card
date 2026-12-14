@@ -1,8 +1,8 @@
 # 🗑️ Moderner Abfallkalender (`modern-waste-card`)
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![GitHub Release](https://img.shields.io/github/v/release/DEIN-BENUTZERNAME/modern-waste-card?style=for-the-badge&color=green)](https://github.com/DEIN-BENUTZERNAME/modern-waste-card/releases)
-[![License](https://img.shields.io/github/license/DEIN-BENUTZERNAME/modern-waste-card?style=for-the-badge)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/michaelsuess7981/modern-waste-card?style=for-the-badge&color=green)](https://github.com/michaelsuess7981/modern-waste-card/releases)
+[![License](https://img.shields.io/github/license/michaelsuess7981/modern-waste-card?style=for-the-badge)](LICENSE)
 
 Eine moderne, animierte Lovelace-Karte im Glassmorphism-Design für **Home Assistant**. Die Karte liest anstehende Abholtermine direkt aus einer bestehenden Kalender-Entität (z. B. *Waste Collection Schedule*, Google Kalender oder lokale Kalender) aus – ganz ohne zusätzliche Template-Sensoren oder Hilfs-Entitäten.
 
