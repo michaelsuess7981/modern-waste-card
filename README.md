@@ -32,7 +32,7 @@ Eine moderne, animierte Lovelace-Karte im Glassmorphism-Design für **Home Assis
 2. Klicke oben rechts auf das **Drei-Punkte-Menü** -> **Benutzerdefinierte Repositories**.
 3. Füge die URL dieses GitHub-Repositories hinzu:
    ```text
-   [https://github.com/DEIN-BENUTZERNAME/modern-waste-card](https://github.com/DEIN-BENUTZERNAME/modern-waste-card)
+   [https://github.com/michaelsuess7981/modern-waste-card](https://github.com/michaelsuess7981/modern-waste-card)
    ```
 4. Wähle als Kategorie **Dashboard** (bzw. *Lovelace*) und klicke auf **Hinzufügen**.
 5. Suche in HACS nach **Moderner Abfallkalender** und klicke auf **Herunterladen**.
@@ -40,7 +40,7 @@ Eine moderne, animierte Lovelace-Karte im Glassmorphism-Design für **Home Assis
 
 ### Option 2: Manuelle Installation
 
-1. Lade die Datei `modern-waste-card.js` aus dem aktuellen [Release](https://github.com/DEIN-BENUTZERNAME/modern-waste-card/releases) herunter.
+1. Lade die Datei `modern-waste-card.js` aus dem aktuellen [Release](https://github.com/michaelsuess7981/modern-waste-card/releases) herunter.
 2. Kopiere die Datei in deinen Home-Assistant-Ordner `/config/www/`.
 3. Gehe in Home Assistant auf **Einstellungen** -> **Dashboards** -> **Drei Punkte oben rechts** -> **Ressourcen**.
 4. Klicke auf **+ Ressource hinzufügen**:
@@ -174,7 +174,7 @@ categories:
 
 ## 🤝 Mitwirken & Probleme melden
 
-Fehler gefunden oder eine Idee für ein neues Feature? Erstelle gerne ein [Issue](https://github.com/DEIN-BENUTZERNAME/modern-waste-card/issues) oder reiche einen Pull Request ein.
+Fehler gefunden oder eine Idee für ein neues Feature? Erstelle gerne ein [Issue](https://github.com/michaelsuess7981/modern-waste-card/issues) oder reiche einen Pull Request ein.
 
 ---
 
